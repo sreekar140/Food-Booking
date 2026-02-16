@@ -1,0 +1,82 @@
+  {% load static %}
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Food Booking </title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+      <link rel="stylesheet" href="{% static 'css/interface.css' %}">
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  </head>
+<body>
+  <div class="container-fluid app-container">
+    
+  <div class="app-wrapper">
+
+    <aside class="sidebar">
+      <div class="menu-icon">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>Food</li>
+        <li>Drinks</li>
+        <li>Salad</li>
+        <li>Vegetables</li>
+      </ul>
+    </aside>
+    <div class="hero-image">
+      <div class="backdrop text-center">
+        <h1 style="margin-top: 20px;">Yummy!</h1></div>
+      <img src="{% static 'images/hero.png' %}" alt="food">
+    </div>
+<div class="hero-text-wrapper">
+  <header class="top-bar">
+    <nav class="top-nav">
+        <a href="#">Shop</a>
+        <a href="#">Features</a>
+        <a href="#">Recipes</a>
+        <a href="#">Hotline</a>
+        <i class="fa-solid fa-cart-shopping"></i>
+        <i class="fa-solid fa-user l-btn"></i>
+    </nav>
+</header>
+
+    <div class="hero-text">
+      <p class="hero-tag">🔥 Spicy Special</p>
+      <h1>Red Hot Chicken</h1>
+
+        <p class="hero-desc">
+            Juicy grilled chicken coated with rich red chilli sauce,
+            packed with bold spices and deep smoky flavor.
+        </p>
+
+        <div class="hero-price">
+            <span class="price">$39</span>
+            <span class="delivery">Free delivery</span>
+        </div>
+        <a href="{% url 'menu' %}" class="hero-btn" style="text-decoration: none;">Order Now</a>
+    </div>
+    </div>
+  </div>
+  <div class="bottom-slider">
+    <h2 class="mb-4">Your Orders</h2>
+  <div class="slider-track">
+    {% for item in items %}
+    {% if item.food.images %}
+    <div class="slider-card">
+      <img src="{{item.food.images.url}}">
+      <div class="card-info">
+        <span class="price">{{item.food.price}}</span>
+        <h6>{{item.food.name}}</h6>
+        <small>{{item.quantity}}Pc</small>
+      </div>
+    </div>
+{% endif %}
+{% endfor %}
+</div>
+</body>
+</html>
